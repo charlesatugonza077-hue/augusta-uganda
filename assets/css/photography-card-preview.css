@@ -1,0 +1,7 @@
+/* Published photography preview on the matching service card only. */
+.service-card.has-photography-preview{isolation:isolate}
+.service-card-preview{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.service-card.has-photography-preview:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(250,248,242,.98) 0%,rgba(250,248,242,.91) 48%,rgba(250,248,242,.54) 100%)}
+.service-card.has-photography-preview .service-shape{display:none}
+.service-card.has-photography-preview .service-no,.service-card.has-photography-preview h3,.service-card.has-photography-preview p,.service-card.has-photography-preview .service-arrow{z-index:1}
+.service-card.has-photography-preview:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
