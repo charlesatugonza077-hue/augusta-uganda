@@ -296,3 +296,7 @@
     else showSession(data.session);
   });
 })();
+
+const passwordVisibilityScript = document.createElement("script");
+passwordVisibilityScript.src = "password-visibility.js";
+document.body.appendChild(passwordVisibilityScript);
