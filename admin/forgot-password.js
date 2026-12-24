@@ -26,8 +26,8 @@
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) throw error;
       message.textContent = "If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.";
-    } catch (error) {
-      message.textContent = error.message || "Could not send the reset email. Please try again.";
+    } catch {
+      message.textContent = "Could not send the reset email. Please try again later.";
     } finally {
       button.disabled = false;
     }
