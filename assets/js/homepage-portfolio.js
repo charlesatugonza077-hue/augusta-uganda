@@ -4,25 +4,6 @@
   if (!grid) return;
   const cfg = window.AUGUSTA_MEDIA_CONFIG || {};
   const status = document.getElementById("home-portfolio-status");
-  const homepageWrap = document.querySelector(".portfolio-preview-section .wrap");
-  if (homepageWrap) {
-    if (!document.querySelector('link[href="assets/css/northstar.css"]')) {
-      const stylesheet = document.createElement("link");
-      stylesheet.rel = "stylesheet";
-      stylesheet.href = "assets/css/northstar.css";
-      document.head.appendChild(stylesheet);
-    }
-    const sectionCopy = homepageWrap.querySelector(".section-copy");
-    if (sectionCopy) sectionCopy.textContent = "Approved client work and clearly labelled practice projects, presented separately and honestly.";
-    const sectionHeading = homepageWrap.querySelector(".section-heading");
-    if (sectionHeading && !homepageWrap.querySelector("[data-northstar-teaser]")) {
-      const teaser = document.createElement("article");
-      teaser.className = "northstar-teaser";
-      teaser.setAttribute("data-northstar-teaser", "");
-      teaser.innerHTML = '<div class="northstar-teaser-art" aria-hidden="true"><div class="teaser-art-top"><span class="teaser-art-mark">N</span><span>EXECUTIVE OPERATIONS HUB</span></div><div class="teaser-art-row"><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="teaser-art-bottom"><span></span><span></span><span></span></div></div><div class="northstar-teaser-copy"><p class="northstar-kicker">AI-assisted simulation · fictional case study</p><h3>Northstar Executive Operations Hub</h3><p>A Notion-based work sample for fictional Northstar Medical Consulting, connecting executive support, task management, sales tracking and recruitment workflows. Not real client work.</p><a class="northstar-text-link" href="northstar-executive-operations-hub.html">View the case study <span aria-hidden="true">↗</span></a></div>';
-      sectionHeading.insertAdjacentElement("afterend", teaser);
-    }
-  }
   if (status) status.textContent = "Loading approved client work.";
   const categories = {
     photography: "Photography", videography: "Videography",
@@ -51,7 +32,7 @@
         return { ...item, url: signedError ? "" : signed?.signedUrl || "" };
       }));
       if (!items.length) {
-        grid.innerHTML = '<div class="home-portfolio-empty"><p class="eyebrow">THE AUGUSTA PORTFOLIO</p><h3>Selected client work will appear here.</h3><p>This gallery is reserved for approved creative client work. The separate Northstar entry above is a clearly labelled fictional operations sample.</p><a class="button white" href="contact.html">Discuss your project</a></div>';
+        grid.innerHTML = '<div class="home-portfolio-empty"><p class="eyebrow">THE AUGUSTA PORTFOLIO</p><h3>Selected client work will appear here.</h3><p>This gallery is reserved for approved creative client work.</p><a class="button white" href="contact.html">Discuss your project</a></div>';
         if (status) status.textContent = "No approved creative client-work projects have been published yet.";
         return;
       }
