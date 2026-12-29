@@ -31,8 +31,8 @@
         return { ...item, url: signedError ? "" : signed?.signedUrl || "" };
       }));
       if (!items.length) {
-        grid.innerHTML = '<div class="home-portfolio-empty"><p class="eyebrow">THE AUGUSTA PORTFOLIO</p><h3>Good work deserves a proper showcase.</h3><p>Our portfolio is being built with selected projects. We will publish real work here as it is approved, not fill the page with stock images.</p><a class="button white" href="contact.html">Discuss your project</a></div>';
-        if (status) status.textContent = "No public portfolio projects have been published yet.";
+        grid.innerHTML = '<div class="home-portfolio-empty"><p class="eyebrow">THE AUGUSTA PORTFOLIO</p><h3>Selected client work will appear here.</h3><p>This gallery is reserved for approved creative client work. The separate Northstar entry above is a clearly labelled fictional operations sample.</p><a class="button white" href="contact.html">Discuss your project</a></div>';
+        if (status) status.textContent = "No approved creative client-work projects have been published yet.";
         return;
       }
       grid.innerHTML = items.map(item => {
